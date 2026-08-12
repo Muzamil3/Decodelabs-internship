@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karigar — Find a Trusted Local Karigar</title>
+<meta name="description" content="Find verified electricians, plumbers, tutors, tailors and more, near you.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="Karigar home">
+      <svg class="seal" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" stroke="#B85C38" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="14" stroke="#C9A227" stroke-width="1"/>
+        <path d="M13 22 L18 27 L27 14" stroke="#F6F1E7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Karigar
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#directory">Directory</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost btn-small open-list-service">List your service</button>
+      <button class="hamburger" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <ul>
+      <li><a href="#directory">Directory</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+    <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hero-eyebrow">Greater Lucknow &amp; beyond</p>
+        <h1>Find a trusted <em>Karigar</em> near you</h1>
+        <p class="lede">Verified electricians, plumbers, tutors, tailors and more — rated by your neighbours, not by ads.</p>
+
+        <div class="hero-stats">
+          <div class="stat"><b id="stat-providers">0</b><span>Verified karigars</span></div>
+          <div class="stat"><b>4.7<span aria-hidden="true">★</span></b><span>Average rating</span></div>
+          <div class="stat"><b>8</b><span>Service categories</span></div>
+        </div>
+      </div>
+
+      <div class="search-panel" role="search">
+        <form id="searchForm" class="search-row" onsubmit="return false;">
+          <div class="field">
+            <label for="searchInput">What do you need?</label>
+            <input type="text" id="searchInput" placeholder="e.g. electrician, tutor, tailor" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="locationSelect">Area</label>
+            <select id="locationSelect">
+              <option value="">All areas</option>
+              <option>Gomti Nagar</option>
+              <option>Alambagh</option>
+              <option>Indira Nagar</option>
+              <option>Hazratganj</option>
+              <option>Aliganj</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" id="searchBtn">Search</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+    <section class="categories" id="categories" aria-label="Filter by category">
+    <div class="wrap">
+      <div class="cat-scroller" id="catScroller" role="group" aria-label="Category filters">
+              </div>
+    </div>
+  </section>
+
+    <section id="directory">
+    <div class="wrap">
+      <div class="listings-head">
+        <div>
+          <h2>Karigars near you</h2>
+        </div>
+        <span id="result-count" aria-live="polite"></span>
+      </div>
+
+      <div class="card-grid" id="cardGrid" aria-live="polite">
+              </div>
+    </div>
+  </section>
+
+    <section class="how-it-works" id="how-it-works">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <div>
+            <h3>Search &amp; filter</h3>
+            <p>Tell us what you need and where — we surface karigars who match, closest and best-rated first.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <div>
+            <h3>Compare profiles</h3>
+            <p>Check ratings, past work and response time before you decide who to call.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <div>
+            <h3>Contact directly</h3>
+            <p>Call or message the karigar yourself — no middleman, no booking fee.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalName">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close dialog">✕</button>
+    <div class="modal-header">
+      <div class="avatar" id="modalAvatar" aria-hidden="true"></div>
+      <div>
+        <h3 id="modalName"></h3>
+        <p class="role" id="modalRole" style="margin:0; font-size:0.9rem; color:var(--ink-soft);"></p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p id="modalBio"></p>
+      <div class="modal-tags" id="modalTags"></div>
+    </div>
+    <div class="modal-contact">
+      <a href="#" class="btn btn-primary" id="modalCall">Call now</a>
+      <a href="#" class="btn card-actions btn-outline" id="modalMessage">Message</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="listServiceOverlay" role="dialog" aria-modal="true" aria-labelledby="listServiceTitle">
+  <div class="modal">
+    <button class="modal-close" id="listServiceClose" aria-label="Close dialog">✕</button>
+    <h3 id="listServiceTitle" style="margin-bottom:0.3rem;">List your service</h3>
+    <p style="font-size:0.88rem; color:var(--ink-soft); margin:0 0 1.25rem;">
+      New listings appear unverified until reviewed.
+    </p>
+
+    <form id="listServiceForm" novalidate>
+      <div id="formErrors" role="alert" style="display:none; background:#FDECEA; border:1px solid #E9A79E; color:#8A2E22; border-radius:var(--radius-s); padding:0.75rem 1rem; font-size:0.85rem; margin-bottom:1rem;"></div>
+
+      <div class="field" style="margin-bottom:0.9rem;">
+        <label for="f-name">Full name</label>
+        <input type="text" id="f-name" name="name" required minlength="2">
+      </div>
+
+      <div class="field" style="margin-bottom:0.9rem;">
+        <label for="f-category">Category</label>
+        <select id="f-category" name="category" required></select>
+      </div>
+
+      <div class="field" style="margin-bottom:0.9rem;">
+        <label for="f-area">Area</label>
+        <input type="text" id="f-area" name="area" placeholder="e.g. Gomti Nagar" required minlength="2">
+      </div>
+
+      <div class="field" style="margin-bottom:0.9rem;">
+        <label for="f-phone">Phone</label>
+        <input type="tel" id="f-phone" name="phone" placeholder="+911234567890" required>
+      </div>
+
+      <div class="field" style="margin-bottom:1.25rem;">
+        <label for="f-bio">Short bio</label>
+        <input type="text" id="f-bio" name="bio" placeholder="What do you do, and what makes you reliable?" required minlength="10">
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="listServiceSubmit" style="width:100%;">Submit listing</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite" style="
+  position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%) translateY(120%);
+  background: var(--ink); color:var(--paper); padding:0.85rem 1.4rem; border-radius:var(--radius-s);
+  font-size:0.9rem; box-shadow:0 10px 30px rgba(0,0,0,0.25); z-index:200;
+  transition: transform 0.25s ease; max-width:90vw; text-align:center;"></div>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#top" style="font-size:1.2rem;">Karigar</a>
+      <p>A directory of trusted local service providers — built by neighbours, for neighbours.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#directory">Directory</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>For karigars</h3>
+      <ul>
+        <li><button type="button" class="btn-link-plain open-list-service">List your service</button></li>
+        <li><a href="#">Verification process</a></li>
+        <li><a href="#">Pricing</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:hello@karigar.app">hello@karigar.app</a></li>
+        <li><a href="tel:+918933006408">+91 89330 06408</a></li>
+        <li>Greater Lucknow, India</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Karigar. Built as part of a Full Stack Development internship.</span>
+    <span>Project 1 — Responsive Frontend</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
